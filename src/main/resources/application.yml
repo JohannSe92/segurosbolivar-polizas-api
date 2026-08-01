@@ -1,0 +1,47 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: modulo2-polizas-api
+
+  datasource:
+    # Autenticacion SQL Server estandar (usuario/password). Ajusta url,
+    # username y password a tu instancia local de SQL Server. Ver seccion
+    # "Configuracion de conexion a SQL Server" del README para la
+    # alternativa de autenticacion integrada de Windows.
+    url: jdbc:sqlserver://localhost:1433;databaseName=bdSegurosBolivar;encrypt=true;trustServerCertificate=true
+    username: sa
+    password: YourStrong!Passw0rd
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+  jpa:
+    # La base de datos ya existe (Modulo 1). Hibernate nunca debe crear,
+    # alterar ni borrar el esquema.
+    hibernate:
+      ddl-auto: none
+      naming:
+        # La estrategia fisica por defecto de Spring Boot convierte a snake_case
+        # incluso los nombres explicitos de @Column (ej. "FechaFinVigencia" ->
+        # "fecha_fin_vigencia"), lo que no coincide con las columnas PascalCase
+        # reales del Modulo 1. La estrategia estandar de Hibernate respeta los
+        # nombres tal como se declaran en las entidades.
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        # Dialecto especifico de SQL Server. Punto de ajuste si en el futuro
+        # se migra a Oracle (ver seccion "Compatibilidad" del README).
+        dialect: org.hibernate.dialect.SQLServerDialect
+        format_sql: true
+
+# Seguridad minima solicitada por la prueba: 
+#Se debe tener en cuenta que header es obligatorio en todos los endpoints.
+api:
+  header-name: x-api-key
+  key: "123456"
+
+logging:
+  level:
+    com.segurosbolivar.modulo2: INFO

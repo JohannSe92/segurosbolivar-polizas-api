@@ -1,0 +1,215 @@
+{
+  "info": {
+    "name": "Modulo 2 - Polizas API (Seguros Bolivar)",
+    "description": "Coleccion de pruebas para los endpoints del Modulo 2 (Polizas y Riesgos) de la prueba tecnica. Todos los endpoints requieren el header x-api-key.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "123456",
+      "type": "string"
+    },
+    {
+      "key": "polizaIndividualId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "polizaColectivaId",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "riesgoId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Polizas",
+      "item": [
+        {
+          "name": "Listar polizas (sin filtros)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-api-key", "value": "{{apiKey}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/polizas",
+              "host": ["{{baseUrl}}"],
+              "path": ["polizas"]
+            }
+          }
+        },
+        {
+          "name": "Listar polizas (filtro por tipo)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-api-key", "value": "{{apiKey}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/polizas?tipo=INDIVIDUAL",
+              "host": ["{{baseUrl}}"],
+              "path": ["polizas"],
+              "query": [
+                { "key": "tipo", "value": "INDIVIDUAL" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar polizas (filtro por estado)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-api-key", "value": "{{apiKey}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/polizas?estado=ACTIVA",
+              "host": ["{{baseUrl}}"],
+              "path": ["polizas"],
+              "query": [
+                { "key": "estado", "value": "ACTIVA" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener riesgos de una poliza",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-api-key", "value": "{{apiKey}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/polizas/{{polizaColectivaId}}/riesgos",
+              "host": ["{{baseUrl}}"],
+              "path": ["polizas", "{{polizaColectivaId}}", "riesgos"]
+            }
+          }
+        },
+        {
+          "name": "Renovar poliza",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-api-key", "value": "{{apiKey}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ipc\": 6.5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/polizas/{{polizaIndividualId}}/renovar",
+              "host": ["{{baseUrl}}"],
+              "path": ["polizas", "{{polizaIndividualId}}", "renovar"]
+            }
+          }
+        },
+        {
+          "name": "Cancelar poliza",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-api-key", "value": "{{apiKey}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/polizas/{{polizaColectivaId}}/cancelar",
+              "host": ["{{baseUrl}}"],
+              "path": ["polizas", "{{polizaColectivaId}}", "cancelar"]
+            }
+          }
+        },
+        {
+          "name": "Agregar riesgo a poliza colectiva",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-api-key", "value": "{{apiKey}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoRiesgo\": \"Inundacion\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/polizas/{{polizaColectivaId}}/riesgos",
+              "host": ["{{baseUrl}}"],
+              "path": ["polizas", "{{polizaColectivaId}}", "riesgos"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Riesgos",
+      "item": [
+        {
+          "name": "Cancelar riesgo",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-api-key", "value": "{{apiKey}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/riesgos/{{riesgoId}}/cancelar",
+              "host": ["{{baseUrl}}"],
+              "path": ["riesgos", "{{riesgoId}}", "cancelar"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CORE Mock",
+      "item": [
+        {
+          "name": "Registrar evento en CORE (mock)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-api-key", "value": "{{apiKey}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"evento\": \"RENOVACION_POLIZA\",\n  \"polizaId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/core-mock/evento",
+              "host": ["{{baseUrl}}"],
+              "path": ["core-mock", "evento"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Seguridad",
+      "item": [
+        {
+          "name": "Peticion sin x-api-key (debe responder 401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/polizas",
+              "host": ["{{baseUrl}}"],
+              "path": ["polizas"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
